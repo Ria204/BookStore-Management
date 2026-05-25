@@ -1,0 +1,79 @@
+import catchAsync from "../../app/utils/catchAsync.js";
+import { bookService } from "./book.service.js";
+import sendResponse from "../../app/utils/sendResponse.js";
+import { id } from "zod/locales";
+
+//Adding Book
+const addBook = catchAsync(async (req,res)=>{
+    const result = await bookService.addBook(req.body);
+
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message : "Book added Successfully",
+        data :  result
+    })
+});
+
+
+//Get All Books
+const allBooks = catchAsync(async (req,res)=>{
+    const result = await bookService.allBooks();
+
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message : "Book's data retrieved successfully",
+        data :  result
+    })
+});
+
+//Get book by ID
+const singleBook = catchAsync(async(req,res)=>{
+    const id = req.params.id;
+    const result = await bookService.singleBook(id as string);
+
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message : "Book's data retrieved successfully",
+        data :  result
+    })
+});
+
+//Update book
+const updateBook = catchAsync(async(req,res)=>{
+    const id = req.params.id;
+    const result = await bookService.updateBook(id as string, req.body);
+
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message : "Book's data updated successfully",
+        data :  result
+    })
+
+});
+
+//Delete book
+const deleteBook = catchAsync(async (req,res)=>{
+    const id = req.params.id;
+    const result = await bookService.deleteBook(id as string);
+
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message : "Book's data deleted successfully",
+        data :  result
+    })
+
+});
+
+
+export const bookController = {
+    addBook,
+    allBooks,
+    singleBook,
+    updateBook,
+    deleteBook
+};

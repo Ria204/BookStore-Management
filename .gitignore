@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# compiled output
+dist/
+
+# environment files
+.env
+.env.*
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# nodemon
+nodemon.json
+
+# Misc
+coverage/
