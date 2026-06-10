@@ -1,7 +1,7 @@
-import app from "./app.js";
-import config from "./app/config/config.js";
+import config from "./app/config/config";
 import {Server} from "http";
 import mongoose from "mongoose";
+import app from "./app";
 
 let server : Server;
 

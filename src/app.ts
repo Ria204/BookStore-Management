@@ -3,20 +3,43 @@ import router from "./app/routes/index.js";
 import notFoundHandler from "./app/middlewares/notFoundHandeler.js";
 import globalErrorHandler from "./app/middlewares/globalErrorHandeler.js";
 import cookieParser from "cookie-parser";
-
+import path from "path";
+import cors from "cors";
+  
 const app = express();
 
 app.use(cookieParser());
+
+//using template engine
+app.set("view engine", "ejs");
+app.set("views", path.resolve("src", "views"));
+
+//accessing the public file : style.css
+const publicPath = path.resolve("src", "public");
+app.use(express.static(publicPath));
 
 //Middlewares
 app.use(express.json({limit : "10mb"}));
 app.use(express.urlencoded({extended:true, limit:"10mb"}));
 
+app.use(cors({  
+    origin: [],  
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"], 
+    allowedHeaders: ["Content-Type", "Authorization"], 
+  }),
+); 
+
+app.get("/test", (req, res) => {
+  res.send("Working");
+});
+
+
 //Middleware for calling the routes
-app.use("/", router);
+app.use("/api/v1", router);
 
 //Catch-all route for handling 404 errors
-app.use(notFoundHandler); //we are using the notFoundHandler middleware to handle the 404 errors, which means that if a route is not found in our application, then the notFoundHandler middleware will be called, and it will return a 404 error with the message 'Route Not Found'. This is a catch-all route that will handle all the requests that do not match any of the defined routes in our application. It is important to place this middleware after all the defined routes, so that it can catch all the requests that do not match any of the defined routes.
+app.use(notFoundHandler); 
 
 // Global error handling middleware
 app.use(globalErrorHandler);

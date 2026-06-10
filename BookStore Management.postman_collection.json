@@ -1,0 +1,884 @@
+{
+  "info": {
+    "_postman_id": "34c3bce2-1448-48f2-ad01-71d5924f7d61",
+    "name": "BookStore Management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47621168",
+    "_collection_link": "https://go.postman.co/collection/47621168-34c3bce2-1448-48f2-ad01-71d5924f7d61?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Author",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\" : \"Ria Sachdeva\",\r\n    \"email\" : \"riiaa@test.com\",\r\n    \"bio\" : \"Clinical psychologist & Author\",\r\n    \"birthdate\" : \"1984\",\r\n    \"nationality\" : \"UK\",\r\n    \"gender\" : \"female\",\r\n    \"website\" : \"https://www.drjulie.uk/\",\r\n    \"socialLinks\" : \"[https://www.instagram.com/drjulie/?hl=en]\",\r\n    \"password\" : \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/author/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "author",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "All Authors",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/author/all",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "author",
+            "all"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AuthorbyID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/author/authorId/6a11f0a478c96355ee58a9c5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "author",
+            "authorId",
+            "6a11f0a478c96355ee58a9c5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Author",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXV0aG9yIiwiZW1haWwiOiJyb2JlcnQua2l5b3Nha2lAZXhhbXBsZS5jb20iLCJ1c2VySUQiOiI2YTI3MDI3N2RlZDg1NzBlMzllNjVkMjEiLCJpYXQiOjE3ODEwOTE3MDEsImV4cCI6MTgxMjYyNzcwMX0._e85RTjtYiSoCrHkqzNLr3eEqeKToL0fDwu7aGofcFU",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/author/deleteAuthor/6a1400023897f0b16dddea16",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "author",
+            "deleteAuthor",
+            "6a1400023897f0b16dddea16"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Author",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXV0aG9yIiwiZW1haWwiOiJyb2JlcnQua2l5b3Nha2lAZXhhbXBsZS5jb20iLCJ1c2VySUQiOiI2YTI3MDI3N2RlZDg1NzBlMzllNjVkMjEiLCJpYXQiOjE3ODEwOTE3MDEsImV4cCI6MTgxMjYyNzcwMX0._e85RTjtYiSoCrHkqzNLr3eEqeKToL0fDwu7aGofcFU",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nationality\" : \"Indian\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/author/updateAuthor/6a13f98b3897f0b16dddea15",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "author",
+            "updateAuthor",
+            "6a13f98b3897f0b16dddea15"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXV0aG9yIiwiZW1haWwiOiJyb2JlcnQua2l5b3Nha2lAZXhhbXBsZS5jb20iLCJ1c2VySUQiOiI2YTI3MDI3N2RlZDg1NzBlMzllNjVkMjEiLCJpYXQiOjE3ODA5ODQ0MDYsImV4cCI6MTgxMjUyMDQwNn0.TgOSDaj6ahZ7TA73OMzIHvQuv526-gI6ZT2GwQLzG9Y",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Deep Work\",\r\n    \"slug\": \"deep-work\",\r\n    \"ISBN\": \"9781455586691\",\r\n    \"description\": \"Rules for focused success in a distracted world.\",\r\n    \"coverImage\": \"https://example.com/images/deep-work.jpg\",\r\n    \"category\": \"Productivity\",\r\n    \"language\": \"English\",\r\n    \"publisher\": \"Grand Central Publishing\",\r\n    \"publicationDate\": \"2016-01-05\",\r\n    \"edition\": \"1st Edition\",\r\n    \"pageCount\": 304,\r\n    \"price\": 749,\r\n    \"discountPrice\": 549,\r\n    \"stockQuantity\": 18,\r\n    \"soldCount\": 120,\r\n    \"rating\": \"4.6\",\r\n    \"reviews\": \"Great insights into focus and concentration.\",\r\n    \"tags\": \"focus,productivity,career\",\r\n    \"isAvailable\": true\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/books/add",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "books",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "All Books",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/books/all",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "books",
+            "all"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Single Book",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/books/6a143d31aa09b1f88c8722f7",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "books",
+            "6a143d31aa09b1f88c8722f7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Book",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXV0aG9yIiwiZW1haWwiOiJyb2JlcnQua2l5b3Nha2lAZXhhbXBsZS5jb20iLCJ1c2VySUQiOiI2YTI3MDI3N2RlZDg1NzBlMzllNjVkMjEiLCJpYXQiOjE3ODA5ODUzOTUsImV4cCI6MTgxMjUyMTM5NX0.Yzmd4i7TPB5A2gjxiscXXsKoHA2Q_9qonYQ7OrRbB3g",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"edition\" : \"2nd Edition\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/books/update/6a27ac65bc866d2862ce359c",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "books",
+            "update",
+            "6a27ac65bc866d2862ce359c"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Book",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXV0aG9yIiwiZW1haWwiOiJyb2JlcnQua2l5b3Nha2lAZXhhbXBsZS5jb20iLCJ1c2VySUQiOiI2YTI3MDI3N2RlZDg1NzBlMzllNjVkMjEiLCJpYXQiOjE3ODA5ODUzOTUsImV4cCI6MTgxMjUyMTM5NX0.Yzmd4i7TPB5A2gjxiscXXsKoHA2Q_9qonYQ7OrRbB3g",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/books/delete/6a27acdb51b426e6188dd468",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "books",
+            "delete",
+            "6a27acdb51b426e6188dd468"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Signup User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Ranbir Kapoor\",\r\n    \"email\": \"ranbir@gmail.com\",\r\n    \"phoneNumber\": \"8896943218\",\r\n    \"password\": \"123456\",\r\n    \"role\": \"author\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/authorization/signup",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "authorization",
+            "signup"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\" : \"ria.sachdeva15@gmail.com\",\r\n    \"password\" : \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/authorization/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "authorization",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Test",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Forget Password",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\" : \"ria.sachdeva15@gmail.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/authorization/forget-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "authorization",
+            "forget-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reset Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InJpYS5zYWNoZGV2YTE1QGdtYWlsLmNvbSIsImlhdCI6MTc4MTA4OTU3MiwiZXhwIjoxNzgxMDkwMTcyfQ._IvbNDFAl1ep5_ARq63R0lYKzRlYJjy6vtdpIXXR-Do",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\" : \"ria.sachdeva15@gmail.com\",\r\n    \"newPassword\" : \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/authorization/reset-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "authorization",
+            "reset-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Change password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2YTI3MDI3N2RlZDg1NzBlMzllNjVkMjEiLCJlbWFpbCI6InJvYmVydC5raXlvc2FraUBleGFtcGxlLmNvbSIsIm5hbWUiOiJSb2JlcnQgS2l5b3Nha2kiLCJyb2xlIjoiYXV0aG9yIiwiaWF0IjoxNzgxMDg5NDQwLCJleHAiOjE3ODE2OTQyNDB9.f7HiT7AkDgkBaPussdvHrG5Tf-fB6FAAvopMp9gXKUM",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"userId\" : \"6a2703b2ded8570e39e65d23\",\r\n    \"currentPassword\" : \"Author@123\",\r\n    \"newPassword\" : \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/authorization/change-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "authorization",
+            "change-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Refresh Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJlbWFpbCI6InJpYS5zYWNoZGV2YTE1QGdtYWlsLmNvbSIsInVzZXJJRCI6IjZhMjE1MGEzMDAzMGI2ZmIzNGE5MWUxZiIsImlhdCI6MTc4MDkxOTc2NCwiZXhwIjoxODEyNDU1NzY0fQ.ICQaGd1RBBp9Rqs_azX7U0-MgIGRdor619280Wp6d7s",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/authorization/refresh-token",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "authorization",
+            "refresh-token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Book",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/books?search=harry&category=Fantasy&minPrice=600&maxPrice=999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "books"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "harry"
+            },
+            {
+              "key": "category",
+              "value": "Fantasy"
+            },
+            {
+              "key": "minPrice",
+              "value": "600"
+            },
+            {
+              "key": "maxPrice",
+              "value": "999"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoidXNlciIsImVtYWlsIjoicmlhLnNhY2hkZXZhMTVAZ21haWwuY29tIiwidXNlcklEIjoiNmEyN2Y5M2Q1N2FlZjFhYWViNzA5NTU4IiwiaWF0IjoxNzgxMDA4OTE5LCJleHAiOjE4MTI1NDQ5MTl9.hZD4IjJb8chdYw6i9J792hpYXM_AlNaORtTFbSCPRus",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"rating\" : 3,\r\n    \"comment\" : \"Go for it book\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/review/add/6a27ac65bc866d2862ce359c",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "review",
+            "add",
+            "6a27ac65bc866d2862ce359c"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Updating own Review",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoidXNlciIsImVtYWlsIjoiaGVjdG9yLmdhcmNpYUBleGFtcGxlLmNvbSIsInVzZXJJRCI6IjZhMjcwM2IyZGVkODU3MGUzOWU2NWQyMyIsImlhdCI6MTc4MTAwMzkwOCwiZXhwIjoxODEyNTM5OTA4fQ.XhPjFqJZ0Pj5BVFgoX0qWIveFpSceg2qIz2viEy314o",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"rating\" : 3\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/review/update/6a27eb0c31dc0d4a6966dbea",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "review",
+            "update",
+            "6a27eb0c31dc0d4a6966dbea"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deleting own Review",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoidXNlciIsImVtYWlsIjoicmlhLnNhY2hkZXZhMTVAZ21haWwuY29tIiwidXNlcklEIjoiNmEyN2Y5M2Q1N2FlZjFhYWViNzA5NTU4IiwiaWF0IjoxNzgxMDA0NjQ1LCJleHAiOjE4MTI1NDA2NDV9.GiXnJiOQBj0cVuVNNuxhbzV9FIfgi2DUDW89z0Khvdc",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/review/delete/6a27f656006f11dcbae3bb3c",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "review",
+            "delete",
+            "6a27f656006f11dcbae3bb3c"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Average Rating",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoidXNlciIsImVtYWlsIjoiam9obkBnbWFpbC5jb20iLCJ1c2VySUQiOiI2YTI4MGQwZjU3YWVmMWFhZWI3MDk1NjAiLCJpYXQiOjE3ODEwNzA0ODEsImV4cCI6MTgxMjYwNjQ4MX0.Q0OXtTihKqN5xFci0sc-E-6exCHnrxTJ4CQVlyJH1ho",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/review/rating/6a1e8e6e9cfbb4e81c7e1ae6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "review",
+            "rating",
+            "6a1e8e6e9cfbb4e81c7e1ae6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Book to wishlist",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoidXNlciIsImVtYWlsIjoiam9obkBnbWFpbC5jb20iLCJ1c2VySUQiOiI2YTI4MGQwZjU3YWVmMWFhZWI3MDk1NjAiLCJpYXQiOjE3ODEwMjY3ODEsImV4cCI6MTgxMjU2Mjc4MX0.TRGRKOEp6NdT6dceuPAMmPHsluAKFbGA5rkHVB3qkpI",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/wishlist/add-wishlist/6a27ac65bc866d2862ce359c",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "wishlist",
+            "add-wishlist",
+            "6a27ac65bc866d2862ce359c"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete book in wishlist",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoidXNlciIsImVtYWlsIjoiam9obkBnbWFpbC5jb20iLCJ1c2VySUQiOiI2YTI4MGQwZjU3YWVmMWFhZWI3MDk1NjAiLCJpYXQiOjE3ODEwMjY3ODEsImV4cCI6MTgxMjU2Mjc4MX0.TRGRKOEp6NdT6dceuPAMmPHsluAKFbGA5rkHVB3qkpI",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/wishlist/delete-wishlist/6a27ac65bc866d2862ce359c",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "wishlist",
+            "delete-wishlist",
+            "6a27ac65bc866d2862ce359c"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View Wishlist",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoidXNlciIsImVtYWlsIjoiam9obkBnbWFpbC5jb20iLCJ1c2VySUQiOiI2YTI4MGQwZjU3YWVmMWFhZWI3MDk1NjAiLCJpYXQiOjE3ODEwMjY3ODEsImV4cCI6MTgxMjU2Mjc4MX0.TRGRKOEp6NdT6dceuPAMmPHsluAKFbGA5rkHVB3qkpI",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/wishlist/view-wishlist",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "wishlist",
+            "view-wishlist"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Restore Deleted Book",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXV0aG9yIiwiZW1haWwiOiJyb2JlcnQua2l5b3Nha2lAZXhhbXBsZS5jb20iLCJ1c2VySUQiOiI2YTI3MDI3N2RlZDg1NzBlMzllNjVkMjEiLCJpYXQiOjE3ODEwODA2MTksImV4cCI6MTgxMjYxNjYxOX0.Y1GKz5WHYYBW5yq8KkbrLmSsjTOIMFALWSicv1rQqAI",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/books/restore/6a27ac65bc866d2862ce359c",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "books",
+            "restore",
+            "6a27ac65bc866d2862ce359c"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Author Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXV0aG9yIiwiZW1haWwiOiJyb2JlcnQua2l5b3Nha2lAZXhhbXBsZS5jb20iLCJ1c2VySUQiOiI2YTI3MDI3N2RlZDg1NzBlMzllNjVkMjEiLCJpYXQiOjE3ODEwODU2MTgsImV4cCI6MTgxMjYyMTYxOH0.w0_SshKfDjeRG6QERknnHGUDueJwgLXN8GSVOPBVsiY",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/author/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "v1",
+            "author",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "http://localhost:4000/author/",
+      "value": ""
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { TUserRole } from "../auth/auth.interface"
+
 export type TAuthor = {
     name : string,
     email : string,
@@ -12,4 +14,7 @@ export type TAuthor = {
     yearsOfExperience : number,
     createdAt : Date,
     updatedAt : Date
+    role : TUserRole,
+    password : string,
+
 }

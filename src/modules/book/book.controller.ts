@@ -5,7 +5,7 @@ import { id } from "zod/locales";
 
 //Adding Book
 const addBook = catchAsync(async (req,res)=>{
-    const result = await bookService.addBook(req.body);
+    const result = await bookService.addBook(req.body, req.user.userID);
 
     sendResponse(res, {
         statusCode : 200,
@@ -44,7 +44,7 @@ const singleBook = catchAsync(async(req,res)=>{
 //Update book
 const updateBook = catchAsync(async(req,res)=>{
     const id = req.params.id;
-    const result = await bookService.updateBook(id as string, req.body);
+    const result = await bookService.updateBook(id as string, req.body, req.user.userID);
 
     sendResponse(res, {
         statusCode : 200,
@@ -58,7 +58,7 @@ const updateBook = catchAsync(async(req,res)=>{
 //Delete book
 const deleteBook = catchAsync(async (req,res)=>{
     const id = req.params.id;
-    const result = await bookService.deleteBook(id as string);
+    const result = await bookService.deleteBook(id as string, req.user.userID);
 
     sendResponse(res, {
         statusCode : 200,
@@ -70,10 +70,39 @@ const deleteBook = catchAsync(async (req,res)=>{
 });
 
 
+// Book Search & Filtering
+const searchBooks = catchAsync(async (req,res)=>{
+    const result = await bookService.searchBooks(req.query);
+
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message : "Books retrieved successfully",
+        data :  result
+    })
+
+});
+
+//Restoring deleted book by author
+const restoreBook = catchAsync (async(req,res)=>{
+    const result = await bookService.restoreBook(req.params.bookId as any, req.user.userID);
+
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message : "Book restored successfully",
+        data :  result
+    })
+
+});
+
+
 export const bookController = {
     addBook,
     allBooks,
     singleBook,
     updateBook,
-    deleteBook
+    deleteBook,
+    searchBooks,
+    restoreBook
 };

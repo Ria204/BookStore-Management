@@ -1,12 +1,16 @@
+import auth from "../../app/middlewares/auth.js";
+import { userRole } from "../auth/auth.constant.js";
 import { bookController } from "./book.controller.js";
 import { Router } from "express";
 
 const router = Router();
 
-router.post('/add', bookController.addBook);
-router.get('/all', bookController.allBooks);
-router.get('/:id', bookController.singleBook);
-router.put('/update/:id', bookController.updateBook);
-router.delete('/delete/:id', bookController.deleteBook);
+router.post("/add", auth(userRole.author), bookController.addBook);
+router.get("/all", bookController.allBooks);
+router.put("/update/:id", auth(userRole.author), bookController.updateBook);
+router.delete("/delete/:id", auth(userRole.author), bookController.deleteBook);
+router.get("/", bookController.searchBooks);
+router.patch("/restore/:id", auth(userRole.author), bookController.restoreBook);
+router.get("/:id", bookController.singleBook);
 
-export const BookRoutes = router;
+export const bookRoutes = router;

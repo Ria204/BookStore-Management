@@ -1,11 +1,13 @@
+import { Types } from "mongoose";
+
 export type TBook = {
     title : string,
     slug : string, 
     ISBN : string, 
-    author : string,
+    author : Types.ObjectId,  
     description : string,
     coverImage : string,
-    genre : string,
+    category : string,
     language : string,
     publisher : string,
     publicationDate : Date,
@@ -20,5 +22,6 @@ export type TBook = {
     tags : string,
     isAvailable : boolean,
     createdAt : string,
-    updatedAt: string
+    updatedAt: string,
+    isDeleted : boolean,
 };

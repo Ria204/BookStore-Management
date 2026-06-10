@@ -1,19 +1,34 @@
 import { Router } from "express";
-import { AuthorRoute } from "../../modules/author/author.routes.js";
-import { BookRoutes } from "../../modules/book/book.routes.js";
+import { authorRoute } from "../../modules/author/author.routes.js";
+import { bookRoutes } from "../../modules/book/book.routes.js";
+import { authorizationRoute } from "../../modules/auth/auth.routes.js";
+import { reviewRoutes } from "../../modules/review/review.routes.js";
+import { wishlistRoutes } from "../../modules/wishlist/wishlist.routes.js";
 
 const router = Router();
 
 const moduleRoutes = [
     {
         path : "/author",
-        route : AuthorRoute,
+        route : authorRoute,
     },
     {
         path : "/books",
-        route : BookRoutes,
+        route : bookRoutes,
+    },
+    {
+        path : "/authorization",
+        route : authorizationRoute,
+    },
+    {
+        path : "/review",
+        route : reviewRoutes,
+    },
+    {
+        path : "/wishlist",
+        route : wishlistRoutes,
     }
-];
+]
 
 moduleRoutes.forEach((route) => router.use(route.path, route.route));
 

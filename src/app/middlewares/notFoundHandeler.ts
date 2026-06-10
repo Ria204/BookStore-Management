@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';  //we are importing Request, Response, NextFunction from express to define the types of the parameters of the notFoundHandler function. Request is the type for the req parameter, Response is the type for the res parameter, and NextFunction is the type for the next parameter. This helps in providing type safety and better code completion in our IDE.
-import AppError from '../errors/AppError.js';
+import AppError from '../errors/AppError';
 import httpStatus from 'http-status';
 
 const notFoundHandler = (req: Request, res: Response, next: NextFunction) => {

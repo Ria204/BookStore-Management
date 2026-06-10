@@ -1,5 +1,6 @@
 import { model, Schema } from "mongoose";
 import { TAuthor } from "./author.interface.js";
+import { string } from "zod";
 
 //defining Author Schema
 const authorSchema = new Schema<TAuthor>({
@@ -60,8 +61,17 @@ const authorSchema = new Schema<TAuthor>({
         type: Number,
     },
 
+    role: {
+        type : String,
+        enum : ["author"],
+    },
+    password : {
+        type : String,
+       required : true,
+       select : false,
+    },
 }, {timestamps : true} );
 
-const AuthorModel = model<TAuthor>("Author", authorSchema);
+const authorModel = model<TAuthor>("Author", authorSchema);
 
-export default AuthorModel;
+export default authorModel;

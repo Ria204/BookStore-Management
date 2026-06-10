@@ -1,62 +1,94 @@
-# BookStore Management API
+# BookStore Management
 
-A simple Express + TypeScript backend for managing authors in a bookstore application.
+A TypeScript-based Express backend for managing a bookstore system with authors, books, reviews, wishlists, and authentication.
 
 ## Features
 
-- Create author records
-- Read all authors
-- Read author by ID
-- Update author by ID
-- Delete author by ID
-- Create book records
-- Read all book
-- Read book by ID
-- Update book by ID
-- Delete book by ID
-- Uses MongoDB with Mongoose
-- Includes centralized error handling
-- Uses Zod for request validation support
+- Author management: create, read, update, delete
+- Book management: create, read, update, delete
+- Review and wishlist support
+- Authentication and authorization flows
+- Soft delete support for book records
+- Centralized error handling
+- Request validation with Zod
+- MongoDB persistence using Mongoose
+
+## Project Structure
+
+- `src/app.ts` - main Express app setup
+- `src/server.ts` - server startup and database connection
+- `src/app/routes` - application route registration
+- `src/app/middlewares` - common middleware and error handlers
+- `src/modules` - feature modules for auth, author, book, review, wishlist
+- `src/modules/*/*.model.ts` - Mongoose schema definitions
+- `src/modules/*/*.controller.ts` - route handlers
+- `src/modules/*/*.service.ts` - business logic
+- `src/modules/*/*.routes.ts` - feature-specific routes
 
 ## Prerequisites
 
-- Node.js 18+ installed
-- npm installed
-- MongoDB database available
+- Node.js 18+
+- npm
+- MongoDB instance (local or cloud)
 
 ## Setup
 
-1. Clone the repository or download the project.
-2. Install dependencies:
+1. Install dependencies:
+
    ```bash
    npm install
    ```
-3. Create a `.env` file in the project root with:
+
+2. Create a `.env` file in the project root with the required environment variables, for example:
+
    ```env
-   DB_URL=<your-mongodb-connection-string>
+   DB_URL=mongodb+srv://<user>:<password>@cluster0.example.mongodb.net/bookstore
    PORT=5000
    NODE_ENV=development
+   JWT_SECRET=your-secret-key
+   JWT_EXPIRES_IN=1d
+   EMAIL_USER=your-email@example.com
+   EMAIL_PASS=your-email-password
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run start:dev
    ```
 
 ## Available Scripts
 
-- `npm run build` - compile TypeScript to `dist`
-- `npm start` - run the compiled production server
-- `npm run start:dev` - run the server in development mode with `nodemon`
+- `npm install` - install dependencies
+- `npm run build` - compile TypeScript into `dist`
+- `npm start` - run the compiled server from `dist`
+- `npm run start:dev` - run the server in development mode using `tsx`
 
-## Running Locally
+## API Base URL
 
-Start the server in development mode:
+All API routes are mounted under:
 
-```bash
-npm run start:dev
+```text
+/api/v1
 ```
 
-The API will listen on the port defined in your `.env` file.
+## Example Routes
 
+- `GET /api/v1/auth/...` - authentication endpoints
+- `GET /api/v1/authors` - get authors
+- `POST /api/v1/books` - create a book
+- `GET /api/v1/books/:id` - get book details
+- `POST /api/v1/reviews` - create a review
+- `POST /api/v1/wishlist` - add a wishlist item
+
+> Update exact route paths after reviewing `src/app/routes/index.ts` and module route files.
 
 ## Notes
 
-- Ensure `DB_URL` is valid and reachable.
-- Use the exact route names and HTTP methods to avoid 404 errors.
-- If you want standard REST conventions, the current routes can be refactored later.
+- Make sure MongoDB is reachable from your environment.
+- Use `npm run build` before `npm start` for production mode.
+- The current implementation supports soft deletes for books via `isDeleted`.
+
+## License
+
+This project is provided under the ISC license.
