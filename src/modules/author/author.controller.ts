@@ -2,17 +2,6 @@ import catchAsync from "../../app/utils/catchAsync.js";
 import { authorService } from "./author.service.js";
 import sendResponse from "../../app/utils/sendResponse.js";
 
-//Creating Author
-const addAuthor = catchAsync(async (req, res) => {
-    const result = await authorService.addAuthor(req.body);
-
-    sendResponse(res, {
-        statusCode : 200,
-        success : true,
-        message : "Author created Successfully",
-        data :  result
-    })
-});
 
 //Getting all authors
 const allAuthor = catchAsync(async (req,res)=>{
@@ -83,7 +72,6 @@ const getAuthorDashboard = catchAsync(async (req,res) =>{
 
 
 export const authorController = {
-    addAuthor,
     allAuthor,
     authorID,
     updateAuthor,

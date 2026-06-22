@@ -5,7 +5,6 @@ const bookSchema = new Schema<TBook>(
   {
     title: {
       type: String,
-      unique: true,
       trim: true,
       maxLength: 100,
     },
@@ -14,16 +13,18 @@ const bookSchema = new Schema<TBook>(
       type: String,
       trim: true,
       maxLength: 100,
+      unique: true,
     },
 
     ISBN: {
       type: String,
       trim: true,
+      unique: true,
     },
 
     author: {
       type: Schema.Types.ObjectId,
-      ref: "author",
+      ref: "Author",
       required: true,
     },
 

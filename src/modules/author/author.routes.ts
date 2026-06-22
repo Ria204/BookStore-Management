@@ -5,8 +5,7 @@ import { Router } from "express";
 
 const router = Router();
 
-router.post("/create", authorController.addAuthor);
-router.get("/all", authorController.allAuthor);
+router.get("/all", auth(userRole.author, userRole.user), authorController.allAuthor);
 router.put("/updateAuthor/:id", auth(userRole.author), authorController.updateAuthor);
 router.delete("/deleteAuthor/:id", auth(userRole.author), authorController.deleteAuthor);
 router.get("/dashboard", auth(userRole.author), authorController.getAuthorDashboard);

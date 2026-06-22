@@ -4,37 +4,80 @@ import AppError from "../../app/errors/AppError.js";
 import HttpStatus from "http-status";
 import { Types } from "mongoose";
 import authorModel from "../author/author.model.js";
-import { truncate } from "node:fs";
+import { TLoginAuth } from "../auth/auth.interface.js";
+import { User } from "../auth/auth.model.js";
+import jwt, { JwtPayload } from "jsonwebtoken";
+import config from "../../app/config/config.js";
 
 //Adding Book
-const addBook = async (payload: TBook, authorId: string) => {
-  (payload as any).author = authorId;
-  const titleExists = await bookModel.findOne({ title: payload.title });
-  if (titleExists) {
+const addBook = async (payload: TBook, userId: string) => {
+  const author = await authorModel.findOne({ userId });
+
+  if (!author) {
+    throw new AppError(HttpStatus.NOT_FOUND, "User does not exist");
+  }
+
+  const isBookExist = await bookModel.findOne({ ISBN: payload.ISBN });
+  if (isBookExist) {
     throw new AppError(
       HttpStatus.BAD_REQUEST,
-      "Book with this title already exists",
+      "Book with this ISBN already exists",
     );
   }
 
-  const result = await bookModel.create(payload);
+  const payloadData = {
+    ...payload,
+    author: author?._id,
+  };
+
+  const result = await bookModel.create(payloadData);
   return result;
 };
 
 //Get All Books
-const allBooks = async () => {
+const allBooks = async (token: string) => {
+  if (!token) {
+    throw new AppError(
+      HttpStatus.UNAUTHORIZED,
+      "You are not authorized to proceed",
+    );
+  }
+
+  const decoded = jwt.verify(
+    token,
+    config.jwt_access_secret as string,
+  ) as JwtPayload;
+
+  const user = await User.findOne({ email: decoded.email });
+
+  if (!user) {
+    throw new AppError(HttpStatus.NOT_FOUND, "User does not exist");
+  }
+
   const result = await bookModel.find();
+
   return result;
 };
 
 //Get book by ID
-const singleBook = async (id: string) => {
-  const result = await bookModel.findById(id);
-
-  if (!result) {
-    throw new AppError(HttpStatus.NOT_FOUND, "Book not found");
+const singleBook = async (userId: any) => {
+  const author = await authorModel.findOne({ userId });
+  if (!author) {
+    throw new AppError(HttpStatus.NOT_FOUND, "Author does not exist");
   }
 
+  const result = await bookModel.find({ author: author?._id });
+  return result;
+};
+
+//For author to find their added books
+const getMyBooks = async (userId: any) => {
+  const author = await authorModel.findOne({ userId });
+  if (!author) {
+    throw new AppError(HttpStatus.NOT_FOUND, "Author does not exist");
+  }
+
+  const result = await bookModel.find({ author: author?._id });
   return result;
 };
 
@@ -76,7 +119,9 @@ const deleteBook = async (id: string, authorId: string) => {
   }
 
   if (book.author.toString() !== authorId) {
-    throw new AppError(HttpStatus.FORBIDDEN,"You can delete only your own books",
+    throw new AppError(
+      HttpStatus.FORBIDDEN,
+      "You can delete only your own books",
     );
   }
 
@@ -87,7 +132,7 @@ const deleteBook = async (id: string, authorId: string) => {
     },
     {
       new: true,
-      runValidators : true
+      runValidators: true,
     },
   );
 
@@ -141,32 +186,32 @@ const searchBooks = async (query: Record<string, any>) => {
 };
 
 //Restoring deleted book by author
-const restoreBook = async (bookId : string, authorId : string)=>{
-    const result = await bookModel.findOneAndUpdate(
-        {
-            book : bookId,
-            author : authorId,
-            isDeleted : true
-        },
-        {
-            isDeleted : false
-        },
-        {
-            new : true,
-            runValidators : true
-        }
-    )
+const restoreBook = async (bookId: string, authorId: string) => {
+  const result = await bookModel.findOneAndUpdate(
+    {
+      book: bookId,
+      author: authorId,
+      isDeleted: true,
+    },
+    {
+      isDeleted: false,
+    },
+    {
+      new: true,
+      runValidators: true,
+    },
+  );
 
-    return result;
-}
-
+  return result;
+};
 
 export const bookService = {
   addBook,
   allBooks,
   singleBook,
+  getMyBooks,
   updateBook,
   deleteBook,
   searchBooks,
-  restoreBook
+  restoreBook,
 };

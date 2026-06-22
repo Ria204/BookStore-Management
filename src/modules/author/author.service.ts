@@ -5,23 +5,8 @@ import { TAuthor } from "./author.interface.js";
 import authorModel from "./author.model.js";
 import HttpStatus from "http-status";
 
-//Creating Author
-const addAuthor = async (payload: TAuthor) => {
-  //checking if email already exists
-  const existsEmail = await authorModel.findOne({ email: payload.email });
 
-  if (existsEmail) {
-    throw new AppError(
-      HttpStatus.BAD_REQUEST,
-      "Author with this Email ID already exists",
-    );
-  }
-
-  const result = await authorModel.create(payload);
-  return result;
-};
-
-//Getting all authors
+//Getting all authors by both author and user
 const allAuthor = async () => {
   const result = await authorModel.find();
   return result;
@@ -176,7 +161,6 @@ const getAuthorDashboard = async (authorId: string) => {
 };
 
 export const authorService = {
-  addAuthor,
   allAuthor,
   authorID, 
   updateAuthor,

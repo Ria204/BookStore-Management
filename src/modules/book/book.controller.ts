@@ -16,9 +16,9 @@ const addBook = catchAsync(async (req,res)=>{
 });
 
 
-//Get All Books
+//Get All Books 
 const allBooks = catchAsync(async (req,res)=>{
-    const result = await bookService.allBooks();
+    const result = await bookService.allBooks(req.headers.authorization as string);
 
     sendResponse(res, {
         statusCode : 200,
@@ -30,8 +30,19 @@ const allBooks = catchAsync(async (req,res)=>{
 
 //Get book by ID
 const singleBook = catchAsync(async(req,res)=>{
-    const id = req.params.id;
-    const result = await bookService.singleBook(id as string);
+    const result = await bookService.singleBook(req.headers.authorization as string ,req.params.id);
+
+    sendResponse(res, {
+        statusCode : 200,
+        success : true,
+        message : "Book's data retrieved successfully",
+        data :  result
+    })
+});
+
+//For author to find their added books
+const getMyBooks = catchAsync(async(req,res)=>{
+    const result = await bookService.getMyBooks(req.user.userID);
 
     sendResponse(res, {
         statusCode : 200,
@@ -101,6 +112,7 @@ export const bookController = {
     addBook,
     allBooks,
     singleBook,
+    getMyBooks,
     updateBook,
     deleteBook,
     searchBooks,
